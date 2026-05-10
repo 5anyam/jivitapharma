@@ -1,338 +1,105 @@
-"use client"
-import React, { useState } from 'react';
-import { X, Shield, Smartphone, Headphones, Zap, CheckCircle, Award, Star, ShoppingBag, Truck, RotateCcw, Users, TrendingUp, Heart, LucideIcon } from 'lucide-react';
 import Link from 'next/link';
+import { CATEGORIES, WA_GENERAL } from '../../../lib/products';
 
-// ── CONTACT MODAL ──
-function ContactModal() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    message: ''
-  });
+export const metadata = {
+  title: 'About — MI Stitch by KISSAN',
+  description: 'MI Stitch by KISSAN — manufacturers and distributors of premium tailoring accessories in India.',
+};
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log('Form submitted:', formData);
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsOpen(false);
-      setIsSubmitted(false);
-      setFormData({ name: '', email: '', phone: '', message: '' });
-    }, 2000);
-  };
-
-  const fields: { type: string; key: keyof typeof formData; placeholder: string }[] = [
-    { type: 'text', key: 'name', placeholder: 'Your full name' },
-    { type: 'email', key: 'email', placeholder: 'your@email.com' },
-    { type: 'tel', key: 'phone', placeholder: '+91 XXXXX XXXXX' },
-  ];
-
+export default function AboutPage() {
   return (
-    <>
-      <button
-        onClick={() => setIsOpen(true)}
-        className="inline-flex items-center gap-2 px-8 py-3.5 bg-white border-2 border-[#1B2A4A] text-[#1B2A4A] hover:bg-[#1B2A4A] hover:text-white rounded-xl text-sm font-bold uppercase tracking-wide transition-all duration-300"
-      >
-        Get in Touch
-      </button>
+    <div className="bg-white">
+      <div className="bg-red-700 text-white py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-red-200 text-sm font-semibold uppercase tracking-widest mb-2">Our Story</p>
+          <h1 className="text-3xl md:text-5xl font-bold">About MI Stitch</h1>
+        </div>
+      </div>
 
-      {isOpen && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl p-7 max-w-md w-full shadow-2xl border border-gray-100">
-            <div className="flex justify-between items-center mb-6">
-              <div>
-                <h3 className="text-base font-bold text-gray-900">Contact Us</h3>
-                <p className="text-xs text-gray-500 mt-0.5">We will get back to you within 24 hours</p>
-              </div>
-              <button
-                onClick={() => setIsOpen(false)}
-                className="p-2 hover:bg-gray-100 rounded-xl transition-colors"
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+              <p className="text-red-600 text-sm font-semibold uppercase tracking-widest mb-3">Who We Are</p>
+              <h2 className="text-3xl font-bold text-gray-900 mb-6 leading-snug">
+                Crafting Precision Accessories for India&apos;s Tailoring Industry
+              </h2>
+              <p className="text-gray-600 leading-relaxed mb-5">
+                MI Stitch is a brand by KISSAN — a trusted name in the tailoring accessories industry. We manufacture and distribute a wide range of dress hooks, hook &amp; eye sets, dress eyes, and tailoring tapes used by garment manufacturers, boutiques, and tailors across India.
+              </p>
+              <p className="text-gray-600 leading-relaxed mb-8">
+                Our products span three material grades — Iron, Stainless Steel, and Brass — giving buyers the flexibility to choose based on end-use, budget, and garment type. From everyday salwar kameez closures to premium bridal lehenga hooks, we have the right accessory for every need.
+              </p>
+              <a
+                href={WA_GENERAL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold px-7 py-3.5 rounded-full transition-colors"
               >
-                <X className="w-5 h-5 text-gray-500" />
-              </button>
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+                Talk to Us on WhatsApp
+              </a>
             </div>
-
-            {isSubmitted ? (
-              <div className="py-8 text-center">
-                <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <CheckCircle className="w-8 h-8 text-green-500" />
+            <div className="bg-red-50 rounded-2xl p-10 space-y-6">
+              {[
+                { number: '60+',  label: 'Products in Catalogue' },
+                { number: '4',    label: 'Product Categories' },
+                { number: '3',    label: 'Material Grades (Iron, Steel, Brass)' },
+                { number: 'B2B',  label: 'Wholesale & Bulk Ordering' },
+              ].map(stat => (
+                <div key={stat.label} className="flex items-center gap-5 border-b border-red-100 pb-6 last:border-0 last:pb-0">
+                  <div className="text-3xl font-bold text-red-700 w-20 flex-shrink-0">{stat.number}</div>
+                  <div className="text-gray-700 font-medium">{stat.label}</div>
                 </div>
-                <p className="font-bold text-gray-900">Message Sent!</p>
-                <p className="text-xs text-gray-500 mt-1">We will respond shortly.</p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                {fields.map((field) => (
-                  <input
-                    key={field.key}
-                    type={field.type}
-                    placeholder={field.placeholder}
-                    value={formData[field.key]}
-                    onChange={(e) =>
-                      setFormData((prev) => ({ ...prev, [field.key]: e.target.value }))
-                    }
-                    required
-                    className="w-full px-4 py-3 border-2 border-gray-100 rounded-xl focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/10 text-sm bg-gray-50 transition-all"
-                  />
-                ))}
-                <textarea
-                  placeholder="How can we help you?"
-                  rows={4}
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData((prev) => ({ ...prev, message: e.target.value }))
-                  }
-                  required
-                  className="w-full px-4 py-3 border-2 border-gray-100 rounded-xl focus:outline-none focus:border-[#FF6B00] focus:ring-2 focus:ring-[#FF6B00]/10 text-sm bg-gray-50 resize-none transition-all"
-                />
-                <button
-                  type="submit"
-                  className="w-full bg-[#FF6B00] hover:bg-[#e55f00] text-white py-3.5 rounded-xl text-sm font-bold uppercase tracking-wide transition-all shadow-md hover:shadow-lg hover:shadow-orange-200"
-                >
-                  Send Message
-                </button>
-              </form>
-            )}
+              ))}
+            </div>
           </div>
         </div>
-      )}
-    </>
-  );
-}
+      </section>
 
-// ── STAT CARD ──
-interface StatCardProps {
-  value: string;
-  label: string;
-  icon: LucideIcon;
-}
-
-function StatCard({ value, label, icon: Icon }: StatCardProps) {
-  return (
-    <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm text-center hover:border-[#FF6B00]/20 hover:shadow-md transition-all duration-300">
-      <div className="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center mx-auto mb-3">
-        <Icon className="w-6 h-6 text-[#FF6B00]" />
-      </div>
-      <p className="text-3xl font-bold text-gray-900 mb-1">{value}</p>
-      <p className="text-xs text-gray-500 font-medium">{label}</p>
-    </div>
-  );
-}
-
-// ── TYPES ──
-interface CategoryItem {
-  icon: LucideIcon;
-  title: string;
-  desc: string;
-  color: string;
-}
-
-interface WhyItem {
-  icon: LucideIcon;
-  title: string;
-  desc: string;
-}
-
-// ── MAIN PAGE ──
-export default function AboutPage() {
-
-  const categories: CategoryItem[] = [
-    { icon: Smartphone, title: 'Electronics', desc: 'Mobiles, laptops, audio, smart watches, cameras, and accessories from top brands.', color: 'bg-blue-50 text-blue-600' },
-    { icon: ShoppingBag, title: 'Fashion', desc: "Men's, women's clothing, footwear, bags, watches and jewellery.", color: 'bg-pink-50 text-pink-600' },
-    { icon: Zap, title: 'Home & Living', desc: 'Kitchen essentials, furniture, decor, bedding, and smart appliances.', color: 'bg-yellow-50 text-yellow-600' },
-    { icon: Star, title: 'Beauty & Personal Care', desc: 'Skincare, haircare, grooming, and wellness products.', color: 'bg-purple-50 text-purple-600' },
-    { icon: Award, title: 'Sports & Fitness', desc: 'Gym equipment, sportswear, outdoor gear, and nutrition.', color: 'bg-green-50 text-green-600' },
-    { icon: Headphones, title: 'Audio & Accessories', desc: 'Headphones, earbuds, cables, chargers, and mobile accessories.', color: 'bg-orange-50 text-[#FF6B00]' },
-  ];
-
-  const whyItems: WhyItem[] = [
-    { icon: Shield, title: '100% Genuine Products', desc: 'All products are sourced from verified sellers and authorized distributors. No fakes, no compromises.' },
-    { icon: Truck, title: 'Fast Pan-India Delivery', desc: 'Metro cities in 2–3 days. Tier 2 in 3–5 days. Remote areas in 5–7 days. Real-time tracking included.' },
-    { icon: RotateCcw, title: 'Hassle-Free Returns', desc: '7-day easy return policy. Not satisfied? We will make it right — no questions asked.' },
-    { icon: TrendingUp, title: 'Best Prices & Deals', desc: 'Daily deals, seasonal sales, and competitive pricing so you always get the most value.' },
-    { icon: Headphones, title: 'Dedicated Customer Support', desc: 'Available Mon–Sat, 10 AM–7 PM via call, WhatsApp, and email. We actually care.' },
-  ];
-
-  const commitments: string[] = [
-    'Only genuine, quality-tested products',
-    'Secure payments — UPI, Cards, COD, EMI',
-    'Transparent pricing, no hidden charges',
-    'Real customer reviews on every product',
-    'Easy cancellations before dispatch',
-    'Quick refunds within 5–7 business days',
-    'Dedicated support for every query',
-  ];
-
-  return (
-    <main className="bg-gray-50">
-      <div className="max-w-6xl mx-auto px-4 py-16 space-y-16">
-
-        {/* ── HERO ── */}
-        <section className="bg-[#1B2A4A] rounded-3xl px-8 md:px-16 py-16 text-white text-center relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-[#FF6B00]/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-60 h-60 bg-white/5 rounded-full blur-2xl pointer-events-none" />
-          <div className="relative z-10">
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-5">
-              <Heart className="w-3.5 h-3.5 text-[#FF6B00]" />
-              <span className="text-xs font-semibold text-orange-200 uppercase tracking-wider">Our Story</span>
-            </div>
-            <h1 className="text-4xl lg:text-6xl font-bold mb-5 tracking-tight">
-              About <span className="text-[#FF6B00]">Tap2Buy</span>
-            </h1>
-            <p className="text-sm lg:text-base text-blue-200 max-w-3xl mx-auto leading-relaxed">
-              India is growing online marketplace for Electronics, Fashion, Home & Living, Beauty, and much more — delivering quality products at honest prices, right to your doorstep.
-            </p>
+      <section className="py-20 bg-gray-50 border-t border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <h2 className="text-3xl font-bold text-gray-900">What We Offer</h2>
           </div>
-        </section>
-
-        {/* ── STATS ── */}
-        <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <StatCard value="10K+" label="Happy Customers" icon={Users} />
-          <StatCard value="5K+" label="Products Listed" icon={ShoppingBag} />
-          <StatCard value="500+" label="Brands & Sellers" icon={Award} />
-          <StatCard value="Pan India" label="Delivery Coverage" icon={Truck} />
-        </section>
-
-        {/* ── WHO WE ARE ── */}
-        <section className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
-          <div className="grid md:grid-cols-2 gap-0">
-            <div className="bg-gradient-to-br from-orange-50 to-[#FFF8F3] flex items-center justify-center p-12 min-h-[300px]">
-              <div className="text-center">
-                <div className="w-24 h-24 bg-[#FF6B00] rounded-3xl flex items-center justify-center mx-auto mb-5 shadow-xl shadow-orange-200">
-                  <ShoppingBag className="w-12 h-12 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900">Who We Are</h3>
-                <p className="text-xs text-gray-500 mt-1">Founded in India, built for India</p>
-              </div>
-            </div>
-            <div className="p-10 flex flex-col justify-center">
-              <div className="inline-flex items-center gap-2 bg-orange-50 rounded-full px-3 py-1 mb-4 w-fit">
-                <span className="text-[10px] font-bold text-[#FF6B00] uppercase tracking-wider">Our Foundation</span>
-              </div>
-              <h2 className="text-2xl lg:text-3xl font-bold mb-4 text-gray-900">
-                Built for Every Indian Shopper
-              </h2>
-              <p className="text-sm text-gray-600 mb-4 leading-relaxed">
-                Tap2Buy was founded with one simple mission: make online shopping in India easier, more reliable, and more enjoyable. We believe every customer deserves access to genuine products, fast delivery, and honest service — without compromise.
-              </p>
-              <p className="text-sm text-gray-600 leading-relaxed">
-                From premium electronics to everyday essentials, we curate our catalog so you spend less time searching and more time enjoying. Every seller on our platform is verified, and every product is quality-checked before it reaches you.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ── WHAT WE OFFER ── */}
-        <section>
-          <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 bg-[#FF6B00]/10 border border-[#FF6B00]/20 rounded-full px-4 py-1.5 mb-4">
-              <span className="text-xs font-semibold text-[#FF6B00] uppercase tracking-wider">Our Categories</span>
-            </div>
-            <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 mb-2">What We Offer</h2>
-            <p className="text-sm text-gray-500 max-w-xl mx-auto">
-              A carefully curated selection across every category you need.
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {categories.map((item, i) => (
-              <div
-                key={i}
-                className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:border-[#FF6B00]/20 hover:shadow-md transition-all duration-300 group"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {CATEGORIES.map(cat => (
+              <Link
+                key={cat.id}
+                href={`/products#${cat.id}`}
+                className="bg-white rounded-xl border border-gray-200 p-7 hover:border-red-400 hover:shadow-md transition-all text-center group"
               >
-                <div className={`w-12 h-12 ${item.color} rounded-xl flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300`}>
-                  <item.icon className="w-6 h-6" />
-                </div>
-                <h3 className="text-sm font-bold text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-xs text-gray-500 leading-relaxed">{item.desc}</p>
+                <div className="text-4xl mb-4">{cat.icon}</div>
+                <h3 className="font-bold text-gray-900 mb-2 group-hover:text-red-600 transition-colors">{cat.name}</h3>
+                <p className="text-sm text-gray-500">{cat.count} products</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-white border-t border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <h2 className="text-3xl font-bold text-gray-900">Our Commitment</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+            {[
+              { icon: '🎯', title: 'Quality First', desc: 'Every product meets consistent quality standards across batches, ensuring you get the same reliable product every time.' },
+              { icon: '🤝', title: 'Reliable Partnership', desc: 'We work with garment manufacturers, distributors, and tailoring shops — offering personalised support and bulk pricing.' },
+              { icon: '🚀', title: 'Wide Range', desc: 'With 60+ SKUs across 4 categories, we are a one-stop shop for tailoring accessories — reducing your procurement complexity.' },
+            ].map(v => (
+              <div key={v.title} className="text-center">
+                <div className="text-5xl mb-5">{v.icon}</div>
+                <h3 className="text-lg font-bold text-gray-900 mb-3">{v.title}</h3>
+                <p className="text-gray-500 text-sm leading-relaxed">{v.desc}</p>
               </div>
             ))}
           </div>
-        </section>
-
-        {/* ── WHY CHOOSE US ── */}
-        <section className="bg-white rounded-2xl border border-gray-100 shadow-sm p-8 md:p-12">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 bg-orange-50 rounded-full px-3 py-1 mb-4">
-                <span className="text-[10px] font-bold text-[#FF6B00] uppercase tracking-wider">Our Advantage</span>
-              </div>
-              <h2 className="text-2xl lg:text-3xl font-bold mb-7 text-gray-900">Why Shop on Tap2Buy?</h2>
-              <div className="space-y-5">
-                {whyItems.map((item, i) => (
-                  <div key={i} className="flex items-start gap-4 group">
-                    <div className="w-10 h-10 bg-orange-50 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-[#FF6B00] transition-colors duration-300">
-                      <item.icon className="w-5 h-5 text-[#FF6B00] group-hover:text-white transition-colors duration-300" />
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-bold text-gray-900 mb-1">{item.title}</h3>
-                      <p className="text-xs text-gray-500 leading-relaxed">{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Commitments card */}
-            <div className="bg-gradient-to-br from-[#1B2A4A] to-[#243560] rounded-2xl p-8 text-white relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-[#FF6B00]/10 rounded-full blur-2xl pointer-events-none" />
-              <div className="relative z-10 space-y-4">
-                <h3 className="text-lg font-bold mb-5">Our Commitments</h3>
-                {commitments.map((point, i) => (
-                  <div key={i} className="flex items-center gap-3">
-                    <CheckCircle className="w-4 h-4 text-[#FF6B00] flex-shrink-0" />
-                    <p className="text-xs text-blue-100">{point}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── COMMUNITY ── */}
-        <section className="bg-white rounded-2xl border border-gray-100 shadow-sm p-8 md:p-12 text-center">
-          <div className="max-w-2xl mx-auto">
-            <div className="w-16 h-16 bg-orange-50 rounded-2xl flex items-center justify-center mx-auto mb-5">
-              <Users className="w-8 h-8 text-[#FF6B00]" />
-            </div>
-            <h2 className="text-2xl lg:text-3xl font-bold mb-4 text-gray-900">Join Our Community</h2>
-            <p className="text-sm text-gray-500 mb-5 leading-relaxed">
-              Tap2Buy is more than a marketplace — it is a community of smart shoppers. Follow us on social media for exclusive deals, new arrivals, and shopping tips. Your feedback shapes what we stock next!
-            </p>
-            <p className="text-sm text-gray-700 font-semibold italic">
-              &quot;Shop smart. Shop genuine. Shop Tap2Buy.&quot;
-            </p>
-          </div>
-        </section>
-
-        {/* ── CTA ── */}
-        <section className="bg-[#1B2A4A] rounded-2xl p-10 md:p-14 text-white text-center relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#FF6B00]/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full blur-2xl pointer-events-none" />
-          <div className="relative z-10 max-w-2xl mx-auto">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-3 tracking-tight">
-              Ready to Start Shopping?
-            </h2>
-            <p className="text-sm text-blue-200 mb-8 leading-relaxed">
-              Explore thousands of genuine products across every category. Fast delivery, easy returns, and the best prices — all in one place.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/shop"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#FF6B00] hover:bg-[#e55f00] text-white rounded-xl text-sm font-bold uppercase tracking-wide transition-all shadow-lg hover:shadow-orange-500/30"
-              >
-                <ShoppingBag className="w-4 h-4" />
-                Shop Now
-              </Link>
-              <ContactModal />
-            </div>
-          </div>
-        </section>
-
-      </div>
-    </main>
+        </div>
+      </section>
+    </div>
   );
 }

@@ -1,305 +1,116 @@
 'use client';
 
-import { usePathname, useRouter } from 'next/navigation';
-import Link from "next/link";
-import CartIcon from "./CartIcon";
-import { useIsMobile } from "../hooks/use-mobile";
-import React, { useState, useRef, useEffect } from "react";
-import { FiSearch } from "react-icons/fi";
-import { HiOutlineMenuAlt3, HiOutlineX } from "react-icons/hi";
-import { BiChevronDown } from "react-icons/bi";
-import { Phone, UserCircle2 } from "lucide-react";
-import AnnouncementBar from './anouncement';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useState } from 'react';
+import { WA_GENERAL } from '../lib/products';
 
-interface NavItem {
-  name: string;
-  to: string;
-  submenu?: { name: string; to: string }[];
-}
-
-const navItems: NavItem[] = [
-  { name: "HOME", to: "/" },
-  { name: "HOME DECOR", to: "/category/home-decor" },
-  { name: "FASHION", to: "/category/fashion" },
-  { name: "HOME & KITCHEN", to: "/category/home-kitchen" },
-  { name: "ELECTRONICS", to: "/category/mobile-electronics-accessories" },
-  {
-    name: "MORE",
-    to: "#",
-    submenu: [
-      { name: "Bike & Car Accessories",  to: "/category/bike-car-accessories" },
-      { name: "Sports & Outdoors",       to: "/category/sports-outdoors" },
-      { name: "Toys & Games",            to: "/category/toys-games" },
-      { name: "Office Products",         to: "/category/office-products" },
-    ],
-  },
-  { name: "DEALS", to: "/sale" },
+const NAV = [
+  { name: 'Home',     href: '/' },
+  { name: 'Products', href: '/products' },
+  { name: 'About',    href: '/about' },
+  { name: 'Contact',  href: '/contact' },
 ];
 
-const QUICK_SEARCH_CHIPS = ['Vases', 'Candles', 'Photo Frames', 'Wall Decor'];
-
 export default function Header() {
-  const location = usePathname();
-  const isMobile = useIsMobile();
-  const [search, setSearch] = useState("");
-  const [showDesktopSearch, setShowDesktopSearch] = useState(false);
-  const [showMobileSearch, setShowMobileSearch] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
-  const [mobileActiveSubmenu, setMobileActiveSubmenu] = useState<string | null>(null);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [userEmail, setUserEmail] = useState("");
-  const [showUserMenu, setShowUserMenu] = useState(false);
-
-  const [announcementVisible, setAnnouncementVisible] = useState(() => {
-    if (typeof window === 'undefined') return true;
-    return localStorage.getItem('announcementBarClosed') !== 'true';
-  });
-
-  const router = useRouter();
-  const menuRef = useRef<HTMLDivElement>(null);
-  const searchInputRef = useRef<HTMLInputElement>(null);
-  const userMenuRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const auth = localStorage.getItem("isAuthenticated");
-    const email = localStorage.getItem("userEmail");
-    setIsAuthenticated(auth === "true");
-    setUserEmail(email || "");
-  }, [location]);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node))
-        setActiveSubmenu(null);
-      if (userMenuRef.current && !userMenuRef.current.contains(event.target as Node))
-        setShowUserMenu(false);
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-  function handleSearch(e: React.FormEvent) {
-    e.preventDefault();
-    const q = search.trim();
-    if (!q) return;
-    setShowDesktopSearch(false);
-    setShowMobileSearch(false);
-    router.push(`/search?q=${encodeURIComponent(q)}`);
-    setTimeout(() => setSearch(""), 100);
-  }
-
-  const handleLogout = async () => {
-    localStorage.removeItem("isAuthenticated");
-    localStorage.removeItem("userEmail");
-    setIsAuthenticated(false);
-    router.push("/");
-  };
-
-  const headerTop = announcementVisible ? 'top-10 lg:top-11' : 'top-0';
-  const mobileDrawerTop = announcementVisible ? 'top-10' : 'top-0';
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
 
   return (
     <>
-      <AnnouncementBar onClose={() => setAnnouncementVisible(false)} />
-      {announcementVisible && <div className="h-10 lg:h-11" />}
-
-      <header className={`sticky ${headerTop} z-40 bg-white border-b border-[#E8E6E1] transition-all duration-300 font-sans`}>
-        <div className="max-w-7xl mx-auto px-4">
+      <header className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 md:h-20">
 
-            {/* LEFT - Search (Desktop) & Hamburger (Mobile) */}
-            <div className="flex items-center">
-              {isMobile ? (
-                <div className="flex items-center gap-1">
-                  <button onClick={() => setMobileMenuOpen(true)} className="p-2 text-[#2A2825]">
-                    <HiOutlineMenuAlt3 className="text-2xl" />
-                  </button>
-                  <button onClick={() => setShowMobileSearch(true)} className="p-2 text-[#2A2825]">
-                    <FiSearch className="w-5 h-5" />
-                  </button>
-                </div>
-              ) : (
-                <button onClick={() => setShowDesktopSearch(!showDesktopSearch)} className="p-2 text-[#2A2825] hover:text-[#B86B52] transition-colors">
-                  <FiSearch className="w-5 h-5" />
-                </button>
-              )}
-            </div>
-
-            {/* CENTER — Logo */}
-            <Link href="/" className="absolute left-1/2 -translate-x-1/2">
-              <img src="/logo.jpg" alt="Tap2Buy" className="h-10 md:h-12 w-auto" />
+            {/* Logo */}
+            <Link href="/" className="flex-shrink-0">
+              <img src="/logo.png" alt="MI Stitch by KISSAN" className="h-10 md:h-14 w-auto object-contain" />
             </Link>
 
-            {/* RIGHT - Auth & Cart */}
-            <div className="flex items-center gap-1 md:gap-4">
-              {!isMobile && (
-                <div className="relative" ref={userMenuRef}>
-                  {isAuthenticated ? (
-                    <button onClick={() => setShowUserMenu(!showUserMenu)} className="p-2 text-[#2A2825] hover:text-[#B86B52]">
-                      <UserCircle2 className="w-5 h-5 stroke-[1.5]" />
-                    </button>
-                  ) : (
-                    <Link href="/login" className="text-[11px] font-medium uppercase tracking-[0.15em] text-[#2A2825] hover:text-[#B86B52] transition-colors border-b border-transparent hover:border-[#B86B52] pb-0.5">
-                      Sign In
-                    </Link>
-                  )}
-                  {showUserMenu && (
-                    <div className="absolute right-0 top-full mt-2 w-52 bg-white border border-[#E8E6E1] shadow-xl py-2 z-50 rounded-none">
-                      {userEmail && (
-                        <div className="px-5 py-2 border-b border-[#E8E6E1] mb-1 bg-[#FAFAF8]">
-                          <p className="text-[10px] text-[#A3A09B] uppercase tracking-wider">Signed in as</p>
-                          <p className="text-xs font-medium text-[#2A2825] truncate">{userEmail}</p>
-                        </div>
-                      )}
-                      <Link href="/account" className="block px-5 py-2 text-xs text-[#2A2825] hover:bg-[#F7F5F0]">My Account</Link>
-                      <button onClick={handleLogout} className="w-full text-left px-5 py-2 text-xs text-red-600 hover:bg-red-50 border-t border-[#E8E6E1] mt-1">Logout</button>
-                    </div>
-                  )}
-                </div>
-              )}
-              <CartIcon />
+            {/* Desktop Nav */}
+            <nav className="hidden md:flex items-center gap-8">
+              {NAV.map(item => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`text-sm font-medium transition-colors ${
+                    pathname === item.href
+                      ? 'text-red-600'
+                      : 'text-gray-700 hover:text-red-600'
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              ))}
+            </nav>
+
+            {/* WhatsApp CTA */}
+            <div className="flex items-center gap-3">
+              <a
+                href={WA_GENERAL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden md:inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors"
+              >
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+                Order on WhatsApp
+              </a>
+
+              {/* Mobile hamburger */}
+              <button
+                onClick={() => setOpen(!open)}
+                className="md:hidden p-2 text-gray-700"
+                aria-label="Toggle menu"
+              >
+                {open ? (
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                ) : (
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                )}
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Desktop Search Bar (Flat Elegant) */}
-        {!isMobile && showDesktopSearch && (
-          <div className="bg-[#F7F5F0] border-t border-[#E8E6E1] px-4 py-4 animate-in slide-in-from-top duration-300">
-            <form onSubmit={handleSearch} className="max-w-2xl mx-auto flex items-center">
-              <input
-                ref={searchInputRef}
-                type="text"
-                placeholder="Search for decor, candles, or gifts..."
-                className="w-full bg-transparent border-b border-[#2A2825] py-2 text-sm text-[#2A2825] focus:outline-none placeholder-[#A3A09B]"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                autoFocus
-              />
-              <button type="submit" className="ml-4 text-xs font-semibold uppercase tracking-widest text-[#B86B52]">Search</button>
-              <button type="button" onClick={() => setShowDesktopSearch(false)} className="ml-6 text-gray-400 hover:text-[#2A2825]">
-                <HiOutlineX className="w-5 h-5" />
-              </button>
-            </form>
+        {/* Mobile Nav */}
+        {open && (
+          <div className="md:hidden border-t border-gray-100 bg-white">
+            <div className="px-4 py-4 space-y-1">
+              {NAV.map(item => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={`block px-3 py-3 rounded-lg text-sm font-medium transition-colors ${
+                    pathname === item.href
+                      ? 'bg-red-50 text-red-600'
+                      : 'text-gray-700 hover:bg-gray-50'
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              ))}
+              <a
+                href={WA_GENERAL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 mt-4 bg-green-500 text-white text-sm font-semibold px-4 py-3 rounded-full"
+              >
+                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                </svg>
+                Order on WhatsApp
+              </a>
+            </div>
           </div>
         )}
-
-        {/* Desktop Navigation (Serif-Sans Mix) */}
-        <nav className="hidden lg:block border-t border-[#E8E6E1]" ref={menuRef}>
-          <div className="max-w-7xl mx-auto px-4">
-            <div className="flex items-center justify-center gap-2">
-              {navItems.map((item) => (
-                <div key={item.name} className="relative group" 
-                     onMouseEnter={() => setActiveSubmenu(item.name)} 
-                     onMouseLeave={() => setActiveSubmenu(null)}>
-                  
-                  <Link href={item.to} className={`block px-6 py-4 text-[11px] font-medium tracking-[0.2em] transition-all duration-300 ${
-                    item.name === "DEALS" ? "text-[#B86B52]" : "text-[#2A2825]"
-                  } hover:text-[#B86B52]`}>
-                    {item.name}
-                    {item.submenu && <BiChevronDown className="inline-block ml-1 text-sm group-hover:rotate-180 transition-transform" />}
-                  </Link>
-
-                  {item.submenu && activeSubmenu === item.name && (
-                    <div className="absolute top-full left-1/2 -translate-x-1/2 bg-white border border-[#E8E6E1] min-w-[240px] shadow-2xl py-4 z-50">
-                      <div className="grid grid-cols-1">
-                        {item.submenu.map((sub) => (
-                          <Link key={sub.name} href={sub.to} className="px-6 py-2.5 text-[11px] tracking-wider text-[#6B665E] hover:text-[#B86B52] hover:bg-[#F7F5F0] transition-colors">
-                            {sub.name}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </nav>
       </header>
-
-      {/* Mobile Menu Drawer (Redesigned) */}
-      {mobileMenuOpen && (
-        <>
-          <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 lg:hidden" onClick={() => setMobileMenuOpen(false)} />
-          <div className={`fixed ${mobileDrawerTop} left-0 h-full w-full max-w-[320px] bg-white z-50 overflow-y-auto transition-all duration-300`}>
-            
-            <div className="p-6 bg-[#2A2825] flex items-center justify-between">
-              <span className="text-white font-serif text-xl tracking-wide">Tap2Buy</span>
-              <button onClick={() => setMobileMenuOpen(false)} className="p-1 border border-white/20">
-                <HiOutlineX className="text-xl text-white" />
-              </button>
-            </div>
-
-            <nav className="p-6">
-              {navItems.map((item) => (
-                <div key={item.name} className="mb-2">
-                  <div className="flex items-center justify-between border-b border-[#F0EFEA] py-4">
-                    <Link href={item.to} className="text-sm font-medium tracking-widest text-[#2A2825]" onClick={() => setMobileMenuOpen(false)}>
-                      {item.name}
-                    </Link>
-                    {item.submenu && (
-                      <button onClick={() => setMobileActiveSubmenu(mobileActiveSubmenu === item.name ? null : item.name)}>
-                        <BiChevronDown className={`text-xl transition-transform ${mobileActiveSubmenu === item.name ? 'rotate-180' : ''}`} />
-                      </button>
-                    )}
-                  </div>
-                  {item.submenu && mobileActiveSubmenu === item.name && (
-                    <div className="bg-[#F7F5F0] px-4 py-2 flex flex-col gap-3 animate-in fade-in duration-300">
-                      {item.submenu.map((sub) => (
-                        <Link key={sub.name} href={sub.to} className="text-xs text-[#6B665E] py-1 tracking-wide" onClick={() => setMobileMenuOpen(false)}>
-                          {sub.name}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-              
-              <div className="mt-12 space-y-6">
-                <Link href="/account" className="flex items-center gap-3 text-xs tracking-widest text-[#2A2825] uppercase">
-                  <UserCircle2 className="w-5 h-5 stroke-[1.5]" /> My Account
-                </Link>
-                <a href="tel:+919911636888" className="flex items-center gap-3 text-xs tracking-widest text-[#2A2825] uppercase">
-                  <Phone className="w-5 h-5 stroke-[1.5]" /> Help Center
-                </a>
-              </div>
-            </nav>
-          </div>
-        </>
-      )}
-
-      {/* Mobile Search Modal */}
-      {showMobileSearch && (
-        <div className="fixed inset-0 bg-white z-[60] p-6 animate-in slide-in-from-bottom duration-300">
-          <div className="flex items-center justify-between mb-8">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#B86B52]">Search</span>
-            <button onClick={() => setShowMobileSearch(false)}>
-              <HiOutlineX className="text-2xl text-[#2A2825]" />
-            </button>
-          </div>
-          <form onSubmit={handleSearch}>
-            <input
-              autoFocus
-              type="text"
-              placeholder="What are you looking for?"
-              className="w-full text-lg border-b border-[#2A2825] pb-4 focus:outline-none placeholder-[#A3A09B] font-light"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </form>
-          <div className="mt-8">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-[#A3A09B] mb-4">Trending Searches</p>
-            <div className="flex flex-wrap gap-2">
-              {QUICK_SEARCH_CHIPS.map(chip => (
-                <button key={chip} onClick={() => {router.push(`/search?q=${chip}`); setShowMobileSearch(false)}} className="px-4 py-2 border border-[#E8E6E1] text-xs font-medium text-[#2A2825]">
-                  {chip}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }
