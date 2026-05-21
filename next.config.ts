@@ -4,8 +4,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
     remotePatterns: [
-      { protocol: 'https', hostname: '5.imimg.com' },
-      { protocol: 'https', hostname: 'measuringtape.in' },
+      { protocol: 'https', hostname: 'cms.jivitapharma.co.in' },
+      { protocol: 'https', hostname: '*.jivitapharma.co.in' },
     ],
   },
 };
